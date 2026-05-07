@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TonyFang | GitHub 个人主页</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            primary: '#1677ff',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      }
+    }
+  </script>
+  <style type="text/tailwindcss">
+    @layer utilities {
+      .text-gradient {
+        background-clip: text;
+        -webkit-background-clip: text;
+        color: transparent;
+      }
+      .animate-float {
+        animation: float 4s ease-in-out infinite;
+      }
+      .card-hover {
+        transition: all 0.3s ease;
+      }
+      .card-hover:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 20px 40px rgba(22,119,255,0.15);
+      }
+    }
+    @keyframes float {
+      0%,100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+  </style>
+</head>
+
+<body class="bg-gray-50 dark:bg-gray-900 transition-colors duration-300">
+  <!-- 导航栏 -->
+  <nav class="fixed w-full top-0 z-50 bg-white/80 dark:bg-gray-900/80 backdrop-blur shadow-sm">
+    <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+      <a href="#" class="text-xl font-bold text-primary">TonyFang</a>
+      <div class="flex items-center gap-6">
+        <a href="#about" class="text-gray-700 dark:text-gray-200 hover:text-primary">关于我</a>
+        <a href="#projects" class="text-gray-700 dark:text-gray-200 hover:text-primary">项目</a>
+        <a href="https://github.com/GITHUBTONYFANG" target="_blank" class="text-gray-700 dark:text-gray-200 hover:text-primary">
+          <i class="fa fa-github text-xl"></i>
+        </a>
+        <!-- 明暗切换 -->
+        <button id="themeBtn" class="p-2 rounded-full bg-gray-100 dark:bg-gray-800">
+          <i class="fa fa-moon-o dark:hidden"></i>
+          <i class="fa fa-sun-o hidden dark:inline"></i>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 首页英雄区 -->
+  <section class="min-h-screen flex items-center justify-center pt-20 px-6">
+    <div class="container mx-auto text-center">
+      <div class="animate-float inline-block">
+        <div class="w-32 h-32 mx-auto rounded-full overflow-hidden border-4 border-primary shadow-lg">
+          <img src="https://avatars.githubusercontent.com/u/0?v=4" alt="Avatar" class="w-full h-full object-cover"/>
+        </div>
+      </div>
+      <h1 class="mt-8 text-4xl md:text-5xl font-bold text-gray-800 dark:text-white">
+        Hi, I'm <span class="bg-gradient-to-r from-primary to-blue-400 text-gradient">TonyFang</span>
+      </h1>
+      <p class="mt-4 text-lg text-gray-600 dark:text-gray-300 max-w-xl mx-auto">
+        热爱开源｜专注 Cloudflare Workers｜自用工具开发者
+      </p>
+      <div class="mt-8 flex justify-center gap-4">
+        <a href="#projects" class="px-6 py-3 bg-primary text-white rounded-full shadow-lg hover:shadow-primary/30 transition">
+          查看项目
+        </a>
+        <a href="https://github.com/GITHUBTONYFANG" target="_blank" class="px-6 py-3 border border-primary text-primary rounded-full hover:bg-primary/10 transition">
+          GitHub 主页
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 关于我 -->
+  <section id="about" class="py-20 px-6 bg-white dark:bg-gray-800">
+    <div class="container mx-auto max-w-4xl">
+      <h2 class="text-3xl font-bold text-center text-gray-800 dark:text-white mb-12">关于我</h2>
+      <div class="grid md:grid-cols-2 gap-8 items-center">
+        <div>
+          <p class="text-gray-600 dark:text-gray-300 leading-relaxed">
+            专注搭建各类轻量化在线工具，基于 Cloudflare Workers 零服务器部署，
+            喜欢美化界面、精简代码、打造自用高效小工具。
+            <br/><br/>
+            擅长：Cloudflare Workers、前端页面美化、TG 机器人推送、订阅管理系统开发。
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <span class="px-3 py-2 bg-gray-100 dark:bg-gray-700 rounded text-sm">Cloudflare Workers</span>
+          <span class="px-3 py-2 bg-gray-100 dark:bg-gray-700 rounded text-sm">JavaScript</span>
+          <span class="px-3 py-2 bg-gray-100 dark:bg-gray-700 rounded text-sm">HTML/CSS</span>
+          <span class="px-3 py-2 bg-gray-100 dark:bg-gray-700 rounded text-sm">Telegram Bot</span>
+          <span class="px-3 py-2 bg-gray-100 dark:bg-gray-700 rounded text-sm">开源项目</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 项目展示 -->
+  <section id="projects" class="py-20 px-6">
+    <div class="container mx-auto max-w-5xl">
+      <h2 class="text-3xl font-bold text-center text-gray-800 dark:text-white mb-12">我的开源项目</h2>
+      <div id="repoList" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- 自动加载 GitHub 仓库 -->
+        <div class="col-span-full text-center text-gray-500 dark:text-gray-400">
+          <i class="fa fa-spinner fa-spin mr-2"></i>加载项目中...
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 页脚 -->
+  <footer class="py-6 text-center text-gray-500 dark:text-gray-400 text-sm">
+    <p>Copyright © 2025 TonyFang | Powered by GitHub Pages</p>
+  </footer>
+
+  <script>
+    // 明暗模式
+    const themeBtn = document.getElementById('themeBtn');
+    const html = document.documentElement;
+
+    if(localStorage.getItem('theme') === 'dark' || 
+       (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      html.classList.add('dark');
+    }
+
+    themeBtn.addEventListener('click', () => {
+      html.classList.toggle('dark');
+      localStorage.setItem('theme', html.classList.contains('dark') ? 'dark' : 'light');
+    });
+
+    // 自动拉取 GitHub 仓库
+    async function loadRepos() {
+      const res = await fetch('https://api.github.com/users/GITHUBTONYFANG/repos?sort=updated');
+      const repos = await res.json();
+      const container = document.getElementById('repoList');
+      container.innerHTML = '';
+
+      repos.forEach(repo => {
+        const card = document.createElement('a');
+        card.href = repo.html_url;
+        card.target = '_blank';
+        card.className = 'card-hover bg-white dark:bg-gray-800 p-6 rounded-xl shadow-md';
+        card.innerHTML = `
+          <h3 class="font-bold text-lg text-gray-800 dark:text-white">${repo.name}</h3>
+          <p class="mt-2 text-gray-600 dark:text-gray-400 text-sm h-12 line-clamp-2">${repo.description || '暂无描述'}</p>
+          <div class="mt-4 flex items-center text-sm text-gray-500 dark:text-gray-500">
+            <span><i class="fa fa-star mr-1"></i> ${repo.stargazers_count}</span>
+            <span class="ml-4"><i class="fa fa-code-fork mr-1"></i> ${repo.forks_count}</span>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+    loadRepos();
+  </script>
+</body>
+</html>
